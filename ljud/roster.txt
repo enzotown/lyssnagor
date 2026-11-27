@@ -1,0 +1,47 @@
+Lägg den blå kuben i lådan.
+Lägg den blå bollen i lådan.
+Lägg den blå stjärnan i lådan.
+Lägg den blå triangeln i lådan.
+Lägg den röda kuben i lådan.
+Lägg den röda bollen i lådan.
+Lägg den röda stjärnan i lådan.
+Lägg den röda triangeln i lådan.
+Lägg den gula kuben i lådan.
+Lägg den gula bollen i lådan.
+Lägg den gula stjärnan i lådan.
+Lägg den gula triangeln i lådan.
+Lägg den gröna kuben i lådan.
+Lägg den gröna bollen i lådan.
+Lägg den gröna stjärnan i lådan.
+Lägg den gröna triangeln i lådan.
+Lägg den blå kuben i korgen.
+Lägg den blå bollen i korgen.
+Lägg den blå stjärnan i korgen.
+Lägg den blå triangeln i korgen.
+Lägg den röda kuben i korgen.
+Lägg den röda bollen i korgen.
+Lägg den röda stjärnan i korgen.
+Lägg den röda triangeln i korgen.
+Lägg den gula kuben i korgen.
+Lägg den gula bollen i korgen.
+Lägg den gula stjärnan i korgen.
+Lägg den gula triangeln i korgen.
+Lägg den gröna kuben i korgen.
+Lägg den gröna bollen i korgen.
+Lägg den gröna stjärnan i korgen.
+Lägg den gröna triangeln i korgen.
+Lägg den blå kuben i lådan och den röda bollen i korgen.
+Lägg den gula stjärnan i korgen och den gröna triangeln i lådan.
+Bra jobbat!
+Rätt!
+Här är den
+Åh, tack!
+Tryck på den gröna knappen
+Säg tack, Kotten
+# tillagda när talsyntesen togs bort
+Säg: tack, Kotten!
+Jag hörde inte — tryck på den gröna knappen!
+Lyssna!
+Lyssna igen!
+Tryck på den gröna knappen!
+Här är den!

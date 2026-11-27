@@ -1,0 +1,14 @@
+{
+  "name": "Lyssna och gör — Kotten säger vad du ska göra",
+  "short_name": "Lyssna och gör",
+  "description": "Kotten säger vad som ska i lådan och korgen. Lyssna på instruktionen och lägg rätt sak på rätt plats. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#f7e8d2",
+  "theme_color": "#f7e8d2",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
