@@ -473,6 +473,9 @@ function drawParticles() {
     else ci(p.x, p.y, p.r * 0.6, p.col || COL.cream);
     ctx.globalAlpha = 1;
   });
+  /* konfettin hålls utanför Kottens hörn (80×80 uppe till vänster) */
+  ctx.save();
+  ctx.beginPath(); ctx.rect(84, 0, Math.max(0, W - 84), H); ctx.clip();
   G.confetti.forEach(p => {
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
     ctx.globalAlpha = clamp(p.life - p.t, 0, 1);
@@ -480,6 +483,7 @@ function drawParticles() {
     ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
     ctx.restore(); ctx.globalAlpha = 1;
   });
+  ctx.restore();
 }
 function burst(x, y, n) {
   for (let i = 0; i < n; i++) {
@@ -582,9 +586,15 @@ function frame(now) {
 }
 
 function drawHeader() {
-  const size = clamp(L.topH * 0.34, 13, 28);
-  text('Lyssna och gör', L.pad + 4, L.topH / 2, size, COL.ink, 'left');
+  /* Kottens hörn (80×80 uppe till vänster) ska vara tomt: rubriken börjar till höger
+     om rutan och krymper bara om den annars skulle nå stjärnraden. */
+  const x0 = 84;
   const sr = clamp(L.topH * 0.13, 9, 15), gap = sr * 2.5;
+  const starLeft = L.starBox.x - (RUNDOR - 1) * gap - sr;
+  const maxW = Math.max(40, starLeft - 10 - x0);
+  let size = clamp(L.topH * 0.34, 13, 28);
+  while (mw('Lyssna och gör', size) > maxW && size > 12) size--;
+  text('Lyssna och gör', x0, L.topH / 2, size, COL.ink, 'left');
   for (let i = 0; i < RUNDOR; i++) {
     const x = L.starBox.x - (RUNDOR - 1 - i) * gap;
     if (i < G.stars) starP(x, L.starBox.y, sr, COL.star, COL.starD);
