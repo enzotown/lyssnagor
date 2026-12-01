@@ -7,6 +7,11 @@
    och att hålla två saker i minnet samtidigt. */
 'use strict';
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -705,6 +710,7 @@ function startRunda(i) {
   saveSaved();
 }
 function startGame() {
+  skolStart();
   G.screen = 'spel';
   G.stars = 0; G.confetti = []; G.sparks = [];
   G.sagtTack = false; G.micLyssnar = false;
@@ -718,6 +724,7 @@ function finish() {
   sfx.win();
   speak('Bra jobbat!');
   say('Bra jobbat!', 2.2);
+  skolKlar(G.stars / RUNDOR * 100);
 }
 
 function packBox(id) {
