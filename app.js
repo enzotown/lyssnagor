@@ -346,7 +346,14 @@ function drawForm(form, cx, cy, r, col, mork, ljus) {
   ctx.save(); ctx.translate(cx, cy);
   if (form === 'kub') {
     const s = r * 1.6;
-    rr(-s / 2, -s / 2, s, s, s * 0.14);
+    // a cube: front, top and right side, so it looks like a block and not a flat square
+    ctx.translate(-s * 0.15, s * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(s / 2, -s / 2); ctx.lineTo(s * 0.80, -s * 0.78);
+    ctx.lineTo(s * 0.80, s * 0.22); ctx.lineTo(s / 2, s / 2);
+    ctx.closePath(); ctx.fillStyle = mork; ctx.fill();
+    ctx.strokeStyle = mork; ctx.lineWidth = Math.max(1.5, r * 0.07); ctx.stroke();
+    rr(-s / 2, -s / 2, s, s, s * 0.04);
     ctx.fillStyle = col; ctx.fill();
     ctx.strokeStyle = mork; ctx.lineWidth = Math.max(2, r * 0.10); ctx.stroke();
     ctx.beginPath();
