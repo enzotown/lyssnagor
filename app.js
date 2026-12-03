@@ -606,7 +606,8 @@ function drawHeader() {
   const maxW = Math.max(40, starLeft - 10 - x0);
   let size = clamp(L.topH * 0.34, 13, 28);
   while (mw('Lyssna och gör', size) > maxW && size > 12) size--;
-  text('Lyssna och gör', x0, L.topH / 2, size, COL.ink, 'left');
+  /* får namnet inte plats (smal telefon) står det bara på startskärmen */
+  if (mw('Lyssna och gör', size) <= maxW) text('Lyssna och gör', x0, L.topH / 2, size, COL.ink, 'left');
   for (let i = 0; i < RUNDOR; i++) {
     const x = L.starBox.x - (RUNDOR - 1 - i) * gap;
     if (i < G.stars) starP(x, L.starBox.y, sr, COL.star, COL.starD);
@@ -904,7 +905,7 @@ function objAt(p) {
   return basta;
 }
 function doHit(h) {
-  if (h.id === 'hem') { G.screen = 'intro'; G.drag = null; G.confetti = []; G.sparks = []; return; }
+  if (h.id === 'hem') { if (window.__rostStopp) window.__rostStopp(); G.screen = 'intro'; G.drag = null; G.confetti = []; G.sparks = []; return; }
   if (h.id === 'play' || h.id === 'igen') { tackKlar = false; startGame(); return; }
   if (h.id === 'rep') { upprepa(); return; }
   if (h.id === 'tack') { tackSagt('Tack!'); return; }
